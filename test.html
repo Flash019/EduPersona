@@ -1,0 +1,1615 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DevLearn - Programming Education Platform</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'SF Pro Display', 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: linear-gradient(135deg, #1e1e2e 0%, #2d3748 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .phone-container {
+            width: 375px;
+            height: 812px;
+            background: #000;
+            border-radius: 40px;
+            padding: 4px;
+            position: relative;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+            overflow: hidden;
+        }
+
+        .phone-screen {
+            width: 100%;
+            height: 100%;
+            background: #0d1117;
+            border-radius: 36px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .status-bar {
+            height: 44px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+            background: rgba(13, 17, 23, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(48, 54, 61, 0.2);
+        }
+
+        .time {
+            font-weight: 600;
+            color: #f0f6fc;
+            font-size: 15px;
+        }
+
+        .battery {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            color: #f0f6fc;
+            font-size: 14px;
+        }
+
+        .app-content {
+            height: calc(100% - 44px - 80px);
+            overflow-y: auto;
+            background: #0d1117;
+        }
+
+        .header {
+            padding: 24px 20px;
+            background: linear-gradient(135deg, #161b22 0%, #21262d 100%);
+            border-bottom: 1px solid #30363d;
+            position: relative;
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .greeting {
+            color: #f0f6fc;
+            font-size: 24px;
+            font-weight: 700;
+            animation: slideInLeft 0.6s ease-out;
+        }
+
+        .profile-pic {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #0969da, #218bff);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            animation: slideInRight 0.6s ease-out;
+        }
+
+        .stats-row {
+            display: flex;
+            gap: 12px;
+            animation: slideInUp 0.8s ease-out 0.3s both;
+        }
+
+        .stat-card {
+            flex: 1;
+            background: rgba(48, 54, 61, 0.3);
+            border: 1px solid #30363d;
+            border-radius: 12px;
+            padding: 16px;
+            backdrop-filter: blur(10px);
+        }
+
+        .stat-value {
+            font-size: 20px;
+            font-weight: 700;
+            color: #58a6ff;
+            margin-bottom: 4px;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: #8b949e;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .main-content {
+            padding: 24px 20px;
+        }
+
+        .section {
+            margin-bottom: 32px;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+
+        .section-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #f0f6fc;
+            animation: fadeInLeft 0.8s ease-out;
+        }
+
+        .view-all {
+            color: #58a6ff;
+            font-size: 14px;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .ai-card {
+            background: linear-gradient(135deg, rgba(88, 166, 255, 0.1) 0%, rgba(168, 85, 247, 0.1) 100%);
+            border: 1px solid rgba(88, 166, 255, 0.2);
+            border-radius: 16px;
+            padding: 24px;
+            position: relative;
+            overflow: hidden;
+            animation: slideInRight 0.8s ease-out 0.5s both;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .ai-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(88, 166, 255, 0.4);
+            box-shadow: 0 12px 24px rgba(88, 166, 255, 0.15);
+        }
+
+        .ai-badge {
+            display: inline-block;
+            background: rgba(88, 166, 255, 0.2);
+            color: #58a6ff;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 12px;
+        }
+
+        .gap-badge { background: rgba(248, 81, 73, 0.2); color: #f85149; }
+        .ml-badge { background: rgba(168, 85, 247, 0.2); color: #a855f7; }
+
+        .ai-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: #f0f6fc;
+            margin-bottom: 8px;
+        }
+
+        .ai-description {
+            font-size: 14px;
+            color: #8b949e;
+            line-height: 1.5;
+            margin-bottom: 16px;
+        }
+
+        .ai-metrics {
+            display: flex;
+            gap: 16px;
+        }
+
+        .metric {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 12px;
+            color: #8b949e;
+        }
+
+        .metric-icon {
+            width: 4px;
+            height: 4px;
+            background: #58a6ff;
+            border-radius: 50%;
+        }
+
+        .courses-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+        }
+
+        .course-card {
+            background: #161b22;
+            border: 1px solid #30363d;
+            border-radius: 16px;
+            padding: 20px;
+            position: relative;
+            overflow: hidden;
+            animation: fadeInUp 0.8s ease-out calc(0.7s + var(--delay, 0s)) both;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .course-card:hover {
+            transform: translateY(-6px);
+            border-color: #58a6ff;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+        }
+
+        .course-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 16px;
+        }
+
+        .course-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .javascript { background: #f7df1e; color: #000; }
+        .python { background: #3776ab; color: #fff; }
+        .react { background: #61dafb; color: #000; }
+        .nodejs { background: #339933; color: #fff; }
+        .typescript { background: #3178c6; color: #fff; }
+        .docker { background: #2496ed; color: #fff; }
+
+        .status-indicator {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        .gap-detected { background: #f85149; }
+        .on-track { background: #3fb950; }
+        .needs-review { background: #d29922; }
+
+        .course-title {
+            font-size: 15px;
+            font-weight: 600;
+            color: #f0f6fc;
+            margin-bottom: 8px;
+        }
+
+        .course-subtitle {
+            font-size: 12px;
+            color: #8b949e;
+            margin-bottom: 16px;
+        }
+
+        .progress-container {
+            margin-bottom: 12px;
+        }
+
+        .progress-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+
+        .progress-label {
+            font-size: 11px;
+            color: #8b949e;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .progress-percentage {
+            font-size: 11px;
+            color: #58a6ff;
+            font-weight: 600;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 4px;
+            background: #21262d;
+            border-radius: 2px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #58a6ff, #a855f7);
+            border-radius: 2px;
+            width: 0;
+            transition: width 1.5s ease-out;
+        }
+
+        .difficulty-badge {
+            display: inline-block;
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 10px;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .beginner { background: rgba(63, 185, 80, 0.2); color: #3fb950; }
+        .intermediate { background: rgba(210, 153, 34, 0.2); color: #d29922; }
+        .advanced { background: rgba(248, 81, 73, 0.2); color: #f85149; }
+
+        .bottom-nav {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 80px;
+            background: rgba(13, 17, 23, 0.95);
+            backdrop-filter: blur(20px);
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            border-top: 1px solid #30363d;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            padding: 12px 16px;
+            border-radius: 12px;
+            position: relative;
+        }
+
+        .nav-item:hover {
+            background: rgba(48, 54, 61, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .nav-item.active {
+            background: rgba(88, 166, 255, 0.1);
+            border: 1px solid rgba(88, 166, 255, 0.2);
+        }
+
+        .nav-item.active .nav-label {
+            color: #58a6ff;
+        }
+
+        .nav-icon {
+            font-size: 18px;
+            color: #8b949e;
+            transition: color 0.3s ease;
+        }
+
+        .nav-item.active .nav-icon {
+            color: #58a6ff;
+        }
+
+        .nav-label {
+            font-size: 10px;
+            font-weight: 500;
+            color: #8b949e;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .screen {
+            display: none;
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        .screen.active {
+            display: block;
+        }
+
+        /* Analytics Section */
+        .analytics-section {
+            background: #161b22;
+            border: 1px solid #30363d;
+            border-radius: 16px;
+            padding: 24px;
+            margin-bottom: 24px;
+        }
+
+        .chart-container {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            margin-bottom: 20px;
+        }
+
+        .pie-chart {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            position: relative;
+            background: conic-gradient(
+                #58a6ff 0deg 126deg,
+                #3fb950 126deg 198deg,
+                #d29922 198deg 252deg,
+                #f85149 252deg 288deg,
+                #8b949e 288deg 360deg
+            );
+        }
+
+        .chart-center {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 60px;
+            height: 60px;
+            background: #0d1117;
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .chart-value {
+            font-size: 18px;
+            font-weight: 700;
+            color: #f0f6fc;
+            line-height: 1;
+        }
+
+        .chart-label {
+            font-size: 10px;
+            color: #8b949e;
+            text-transform: uppercase;
+        }
+
+        .chart-legend {
+            flex: 1;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+
+        .legend-color {
+            width: 12px;
+            height: 12px;
+            border-radius: 2px;
+        }
+
+        .legend-text {
+            font-size: 13px;
+            color: #8b949e;
+            flex: 1;
+        }
+
+        .legend-value {
+            font-size: 13px;
+            font-weight: 600;
+            color: #f0f6fc;
+        }
+
+        /* Challenge Cards */
+        .challenge-card {
+            background: #161b22;
+            border: 1px solid #30363d;
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .challenge-card:hover {
+            border-color: #58a6ff;
+            transform: translateY(-2px);
+        }
+
+        .challenge-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 12px;
+        }
+
+        .challenge-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: #f0f6fc;
+        }
+
+        .challenge-points {
+            background: rgba(88, 166, 255, 0.1);
+            color: #58a6ff;
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .challenge-description {
+            color: #8b949e;
+            font-size: 14px;
+            margin-bottom: 16px;
+            line-height: 1.4;
+        }
+
+        .challenge-tags {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .challenge-tag {
+            background: rgba(48, 54, 61, 0.5);
+            color: #8b949e;
+            padding: 4px 8px;
+            border-radius: 8px;
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .challenge-stats {
+            display: flex;
+            gap: 16px;
+            font-size: 12px;
+            color: #8b949e;
+        }
+
+        /* Profile Styles */
+        .profile-header {
+            text-align: center;
+            padding: 32px 20px;
+            background: linear-gradient(135deg, #161b22 0%, #21262d 100%);
+            border-bottom: 1px solid #30363d;
+        }
+
+        .profile-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #0969da, #218bff);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            font-weight: 700;
+            color: white;
+            margin: 0 auto 16px;
+        }
+
+        .profile-name {
+            font-size: 24px;
+            font-weight: 700;
+            color: #f0f6fc;
+            margin-bottom: 4px;
+        }
+
+        .profile-title {
+            font-size: 14px;
+            color: #8b949e;
+            margin-bottom: 20px;
+        }
+
+        .profile-stats {
+            display: flex;
+            justify-content: center;
+            gap: 32px;
+        }
+
+        .profile-stat {
+            text-align: center;
+        }
+
+        .profile-stat-value {
+            font-size: 20px;
+            font-weight: 700;
+            color: #58a6ff;
+            display: block;
+        }
+
+        .profile-stat-label {
+            font-size: 11px;
+            color: #8b949e;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .profile-section {
+            padding: 24px 20px;
+            border-bottom: 1px solid #21262d;
+        }
+
+        .profile-section-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: #f0f6fc;
+            margin-bottom: 16px;
+        }
+
+        .skill-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+
+        .skill-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .skill-icon {
+            width: 24px;
+            height: 24px;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            font-weight: 600;
+        }
+
+        .skill-name {
+            font-size: 14px;
+            font-weight: 500;
+            color: #f0f6fc;
+        }
+
+        .skill-level {
+            font-size: 12px;
+            color: #8b949e;
+        }
+
+        .achievement-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px;
+            background: rgba(48, 54, 61, 0.3);
+            border-radius: 12px;
+            margin-bottom: 12px;
+        }
+
+        .achievement-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            background: linear-gradient(135deg, #d29922, #f7df1e);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+        }
+
+        .achievement-info {
+            flex: 1;
+        }
+
+        .achievement-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: #f0f6fc;
+            margin-bottom: 2px;
+        }
+
+        .achievement-description {
+            font-size: 12px;
+            color: #8b949e;
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { 
+                opacity: 1; 
+                transform: scale(1); 
+            }
+            50% { 
+                opacity: 0.7; 
+                transform: scale(1.1); 
+            }
+        }
+
+        .app-content::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        .app-content::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        .app-content::-webkit-scrollbar-thumb {
+            background: #30363d;
+            border-radius: 2px;
+        }
+    </style>
+</head>
+<body>
+    <div class="phone-container">
+        <div class="phone-screen">
+            <div class="status-bar">
+                <div class="time">9:41</div>
+                <div class="battery">100%</div>
+            </div>
+            
+            <div class="app-content">
+                <!-- Home Screen -->
+                <div class="screen active" id="home-screen">
+                    <div class="header">
+                        <div class="header-top">
+                            <div class="greeting">Good morning, Alex</div>
+                            <div class="profile-pic">AK</div>
+                        </div>
+                        
+                        <div class="stats-row">
+                            <div class="stat-card">
+                                <div class="stat-value">127</div>
+                                <div class="stat-label">Streak Days</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-value">8.2k</div>
+                                <div class="stat-label">Lines Coded</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-value">42</div>
+                                <div class="stat-label">Projects</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="main-content">
+                        <div class="section">
+                            <div class="section-header">
+                                <div class="section-title">AI Recommendations</div>
+                                <a href="#" class="view-all">View All</a>
+                            </div>
+                            
+                            <div class="ai-card">
+                                <div class="ai-badge gap-badge">Gap Detected</div>
+                                <div class="ai-title">Async/Await Fundamentals</div>
+                                <div class="ai-description">Your recent quiz results indicate difficulty with asynchronous JavaScript. Let's strengthen your Promise handling skills.</div>
+                                <div class="ai-metrics">
+                                    <div class="metric">
+                                        <div class="metric-icon"></div>
+                                        <span>25 min estimated</span>
+                                    </div>
+                                    <div class="metric">
+                                        <div class="metric-icon"></div>
+                                        <span>+40% improvement</span>
+                                    </div>
+                                    <div class="metric">
+                                        <div class="metric-icon"></div>
+                                        <span>High Priority</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="ai-card">
+                                <div class="ai-badge ml-badge">ML Predicted</div>
+                                <div class="ai-title">React Performance Optimization</div>
+                                <div class="ai-description">Based on your learning pattern and current progress, you'll likely struggle with React re-renders next week. Get ahead now!</div>
+                                <div class="ai-metrics">
+                                    <div class="metric">
+                                        <div class="metric-icon"></div>
+                                        <span>35 min estimated</span>
+                                    </div>
+                                    <div class="metric">
+                                        <div class="metric-icon"></div>
+                                        <span>+60% improvement</span>
+                                    </div>
+                                    <div class="metric">
+                                        <div class="metric-icon"></div>
+                                        <span>Predicted Gap</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="section">
+                            <div class="section-header">
+                                <div class="section-title">Learning Paths</div>
+                                <a href="#" class="view-all">View All</a>
+                            </div>
+                            
+                            <div class="courses-grid">
+                                <div class="course-card">
+                                    <div class="course-header">
+                                        <div class="course-icon javascript">JS</div>
+                                        <div class="status-indicator gap-detected"></div>
+                                    </div>
+                                    <div class="course-title">JavaScript ES6+</div>
+                                    <div class="course-subtitle">Modern JavaScript</div>
+                                    <div class="progress-container">
+                                        <div class="progress-header">
+                                            <div class="progress-label">Progress</div>
+                                            <div class="progress-percentage">67%</div>
+                                        </div>
+                                        <div class="progress-bar">
+                                            <div class="progress-fill" style="width: 67%;"></div>
+                                        </div>
+                                    </div>
+                                    <div class="difficulty-badge intermediate">Intermediate</div>
+                                </div>
+                                
+                                <div class="course-card">
+                                    <div class="course-header">
+                                        <div class="course-icon python">PY</div>
+                                        <div class="status-indicator on-track"></div>
+                                    </div>
+                                    <div class="course-title">Python Backend</div>
+                                    <div class="course-subtitle">APIs & Databases</div>
+                                    <div class="progress-container">
+                                        <div class="progress-header">
+                                            <div class="progress-label">Progress</div>
+                                            <div class="progress-percentage">89%</div>
+                                        </div>
+                                        <div class="progress-bar">
+                                            <div class="progress-fill" style="width: 89%;"></div>
+                                        </div>
+                                    </div>
+                                    <div class="difficulty-badge advanced">Advanced</div>
+                                </div>
+                                
+                                <div class="course-card">
+                                    <div class="course-header">
+                                        <div class="course-icon react">R</div>
+                                        <div class="status-indicator on-track"></div>
+                                    </div>
+                                    <div class="course-title">React Hooks</div>
+                                    <div class="course-subtitle">State Management</div>
+                                    <div class="progress-container">
+                                        <div class="progress-header">
+                                            <div class="progress-label">Progress</div>
+                                            <div class="progress-percentage">34%</div>
+                                        </div>
+                                        <div class="progress-bar">
+                                            <div class="progress-fill" style="width: 34%;"></div>
+                                        </div>
+                                    </div>
+                                    <div class="difficulty-badge intermediate">Intermediate</div>
+                                </div>
+                                
+                                <div class="course-card">
+                                    <div class="course-header">
+                                        <div class="course-icon nodejs">N</div>
+                                        <div class="status-indicator needs-review"></div>
+                                    </div>
+                                    <div class="course-title">Node.js APIs</div>
+                                    <div class="course-subtitle">Express & MongoDB</div>
+                                    <div class="progress-container">
+                                        <div class="progress-header">
+                                            <div class="progress-label">Progress</div>
+                                            <div class="progress-percentage">12%</div>
+                                        </div>
+                                        <div class="progress-bar">
+                                            <div class="progress-fill" style="width: 12%;"></div>
+                                        </div>
+                                    </div>
+                                    <div class="difficulty-badge beginner">Beginner</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Courses Screen -->
+                <div class="screen" id="courses-screen">
+                    <div class="header">
+                        <div class="header-top">
+                            <div class="greeting">All Courses</div>
+                        </div>
+                        
+                        <div class="analytics-section">
+                            <div class="section-title" style="color: white; margin-bottom: 20px;">Course Progress Analytics</div>
+                            <div class="chart-container">
+                                <div class="pie-chart">
+                                    <div class="chart-center">
+                                        <div class="chart-value">73%</div>
+                                        <div class="chart-label">Complete</div>
+                                    </div>
+                                </div>
+                                <div class="chart-legend">
+                                    <div class="legend-item">
+                                        <div class="legend-color" style="background: #58a6ff;"></div>
+                                        <div class="legend-text">Completed</div>
+                                        <div class="legend-value">35%</div>
+                                    </div>
+                                    <div class="legend-item">
+                                        <div class="legend-color" style="background: #3fb950;"></div>
+                                        <div class="legend-text">In Progress</div>
+                                        <div class="legend-value">20%</div>
+                                    </div>
+                                    <div class="legend-item">
+                                        <div class="legend-color" style="background: #d29922;"></div>
+                                        <div class="legend-text">Needs Review</div>
+                                        <div class="legend-value">15%</div>
+                                    </div>
+                                    <div class="legend-item">
+                                        <div class="legend-color" style="background: #f85149;"></div>
+                                        <div class="legend-text">Behind</div>
+                                        <div class="legend-value">10%</div>
+                                    </div>
+                                    <div class="legend-item">
+                                        <div class="legend-color" style="background: #8b949e;"></div>
+                                        <div class="legend-text">Not Started</div>
+                                        <div class="legend-value">20%</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="main-content">
+                        <div class="courses-grid">
+                            <div class="course-card">
+                                <div class="course-header">
+                                    <div class="course-icon javascript">JS</div>
+                                    <div class="status-indicator gap-detected"></div>
+                                </div>
+                                <div class="course-title">JavaScript ES6+</div>
+                                <div class="course-subtitle">Modern JavaScript Features</div>
+                                <div class="progress-container">
+                                    <div class="progress-header">
+                                        <div class="progress-label">Progress</div>
+                                        <div class="progress-percentage">67%</div>
+                                    </div>
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" style="width: 67%;"></div>
+                                    </div>
+                                </div>
+                                <div class="difficulty-badge intermediate">Intermediate</div>
+                            </div>
+                            
+                            <div class="course-card">
+                                <div class="course-header">
+                                    <div class="course-icon python">PY</div>
+                                    <div class="status-indicator on-track"></div>
+                                </div>
+                                <div class="course-title">Python Backend</div>
+                                <div class="course-subtitle">APIs & Database Integration</div>
+                                <div class="progress-container">
+                                    <div class="progress-header">
+                                        <div class="progress-label">Progress</div>
+                                        <div class="progress-percentage">89%</div>
+                                    </div>
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" style="width: 89%;"></div>
+                                    </div>
+                                </div>
+                                <div class="difficulty-badge advanced">Advanced</div>
+                            </div>
+                            
+                            <div class="course-card">
+                                <div class="course-header">
+                                    <div class="course-icon react">R</div>
+                                    <div class="status-indicator on-track"></div>
+                                </div>
+                                <div class="course-title">React Ecosystem</div>
+                                <div class="course-subtitle">Hooks, Context, Router</div>
+                                <div class="progress-container">
+                                    <div class="progress-header">
+                                        <div class="progress-label">Progress</div>
+                                        <div class="progress-percentage">34%</div>
+                                    </div>
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" style="width: 34%;"></div>
+                                    </div>
+                                </div>
+                                <div class="difficulty-badge intermediate">Intermediate</div>
+                            </div>
+                            
+                            <div class="course-card">
+                                <div class="course-header">
+                                    <div class="course-icon typescript">TS</div>
+                                    <div class="status-indicator on-track"></div>
+                                </div>
+                                <div class="course-title">TypeScript</div>
+                                <div class="course-subtitle">Type Safety & Advanced Types</div>
+                                <div class="progress-container">
+                                    <div class="progress-header">
+                                        <div class="progress-label">Progress</div>
+                                        <div class="progress-percentage">78%</div>
+                                    </div>
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" style="width: 78%;"></div>
+                                    </div>
+                                </div>
+                                <div class="difficulty-badge advanced">Advanced</div>
+                            </div>
+                            
+                            <div class="course-card">
+                                <div class="course-header">
+                                    <div class="course-icon docker">D</div>
+                                    <div class="status-indicator needs-review"></div>
+                                </div>
+                                <div class="course-title">Docker & DevOps</div>
+                                <div class="course-subtitle">Containerization Basics</div>
+                                <div class="progress-container">
+                                    <div class="progress-header">
+                                        <div class="progress-label">Progress</div>
+                                        <div class="progress-percentage">23%</div>
+                                    </div>
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" style="width: 23%;"></div>
+                                    </div>
+                                </div>
+                                <div class="difficulty-badge intermediate">Intermediate</div>
+                            </div>
+                            
+                            <div class="course-card">
+                                <div class="course-header">
+                                    <div class="course-icon nodejs">N</div>
+                                    <div class="status-indicator needs-review"></div>
+                                </div>
+                                <div class="course-title">Node.js APIs</div>
+                                <div class="course-subtitle">Express, MongoDB, Auth</div>
+                                <div class="progress-container">
+                                    <div class="progress-header">
+                                        <div class="progress-label">Progress</div>
+                                        <div class="progress-percentage">12%</div>
+                                    </div>
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" style="width: 12%;"></div>
+                                    </div>
+                                </div>
+                                <div class="difficulty-badge beginner">Beginner</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Practice Screen -->
+                <div class="screen" id="practice-screen">
+                    <div class="header">
+                        <div class="header-top">
+                            <div class="greeting">Code Challenges</div>
+                        </div>
+                        
+                        <div class="analytics-section">
+                            <div class="section-title" style="color: white; margin-bottom: 20px;">Practice Analytics</div>
+                            <div class="chart-container">
+                                <div class="pie-chart" style="background: conic-gradient(
+                                    #3fb950 0deg 144deg,
+                                    #58a6ff 144deg 216deg,
+                                    #d29922 216deg 288deg,
+                                    #f85149 288deg 324deg,
+                                    #8b949e 324deg 360deg
+                                );">
+                                    <div class="chart-center">
+                                        <div class="chart-value">156</div>
+                                        <div class="chart-label">Solved</div>
+                                    </div>
+                                </div>
+                                <div class="chart-legend">
+                                    <div class="legend-item">
+                                        <div class="legend-color" style="background: #3fb950;"></div>
+                                        <div class="legend-text">Easy Solved</div>
+                                        <div class="legend-value">89</div>
+                                    </div>
+                                    <div class="legend-item">
+                                        <div class="legend-color" style="background: #58a6ff;"></div>
+                                        <div class="legend-text">Medium Solved</div>
+                                        <div class="legend-value">45</div>
+                                    </div>
+                                    <div class="legend-item">
+                                        <div class="legend-color" style="background: #d29922;"></div>
+                                        <div class="legend-text">Hard Solved</div>
+                                        <div class="legend-value">22</div>
+                                    </div>
+                                    <div class="legend-item">
+                                        <div class="legend-color" style="background: #f85149;"></div>
+                                        <div class="legend-text">Failed</div>
+                                        <div class="legend-value">12</div>
+                                    </div>
+                                    <div class="legend-item">
+                                        <div class="legend-color" style="background: #8b949e;"></div>
+                                        <div class="legend-text">Skipped</div>
+                                        <div class="legend-value">8</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="main-content">
+                        <div class="section-title">Recommended Challenges</div>
+                        
+                        <div class="challenge-card">
+                            <div class="challenge-header">
+                                <div class="challenge-title">Two Sum Problem</div>
+                                <div class="challenge-points">+50 XP</div>
+                            </div>
+                            <div class="challenge-description">
+                                Given an array of integers and a target sum, return indices of two numbers that add up to the target.
+                            </div>
+                            <div class="challenge-tags">
+                                <div class="challenge-tag">Array</div>
+                                <div class="challenge-tag">Hash Table</div>
+                            </div>
+                            <div class="challenge-stats">
+                                <div>Difficulty: Easy</div>
+                                <div>Success Rate: 87%</div>
+                                <div>Avg Time: 12min</div>
+                            </div>
+                        </div>
+                        
+                        <div class="challenge-card">
+                            <div class="challenge-header">
+                                <div class="challenge-title">Async Data Fetching</div>
+                                <div class="challenge-points">+75 XP</div>
+                            </div>
+                            <div class="challenge-description">
+                                Implement proper error handling for multiple async API calls using Promise.all and async/await.
+                            </div>
+                            <div class="challenge-tags">
+                                <div class="challenge-tag">Async/Await</div>
+                                <div class="challenge-tag">Promises</div>
+                                <div class="challenge-tag">Error Handling</div>
+                            </div>
+                            <div class="challenge-stats">
+                                <div>Difficulty: Medium</div>
+                                <div>Success Rate: 64%</div>
+                                <div>Avg Time: 25min</div>
+                            </div>
+                        </div>
+                        
+                        <div class="challenge-card">
+                            <div class="challenge-header">
+                                <div class="challenge-title">Binary Tree Traversal</div>
+                                <div class="challenge-points">+100 XP</div>
+                            </div>
+                            <div class="challenge-description">
+                                Implement in-order, pre-order, and post-order traversal algorithms for a binary tree structure.
+                            </div>
+                            <div class="challenge-tags">
+                                <div class="challenge-tag">Trees</div>
+                                <div class="challenge-tag">Recursion</div>
+                                <div class="challenge-tag">Algorithms</div>
+                            </div>
+                            <div class="challenge-stats">
+                                <div>Difficulty: Hard</div>
+                                <div>Success Rate: 42%</div>
+                                <div>Avg Time: 35min</div>
+                            </div>
+                        </div>
+                        
+                        <div class="challenge-card">
+                            <div class="challenge-header">
+                                <div class="challenge-title">React Hook Optimization</div>
+                                <div class="challenge-points">+90 XP</div>
+                            </div>
+                            <div class="challenge-description">
+                                Optimize a React component using useMemo, useCallback, and proper dependency arrays.
+                            </div>
+                            <div class="challenge-tags">
+                                <div class="challenge-tag">React</div>
+                                <div class="challenge-tag">Hooks</div>
+                                <div class="challenge-tag">Performance</div>
+                            </div>
+                            <div class="challenge-stats">
+                                <div>Difficulty: Medium</div>
+                                <div>Success Rate: 58%</div>
+                                <div>Avg Time: 28min</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Progress Screen -->
+                <div class="screen" id="progress-screen">
+                    <div class="header">
+                        <div class="header-top">
+                            <div class="greeting">Learning Analytics</div>
+                        </div>
+                        
+                        <div class="stats-row">
+                            <div class="stat-card">
+                                <div class="stat-value">73%</div>
+                                <div class="stat-label">Overall Progress</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-value">4.2</div>
+                                <div class="stat-label">GPA</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-value">28h</div>
+                                <div class="stat-label">This Week</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="main-content">
+                        <div class="analytics-section">
+                            <div class="section-title">Skill Mastery Distribution</div>
+                            <div class="chart-container">
+                                <div class="pie-chart" style="background: conic-gradient(
+                                    #3fb950 0deg 108deg,
+                                    #58a6ff 108deg 180deg,
+                                    #d29922 180deg 252deg,
+                                    #f85149 252deg 288deg,
+                                    #a855f7 288deg 360deg
+                                );">
+                                    <div class="chart-center">
+                                        <div class="chart-value">85%</div>
+                                        <div class="chart-label">Mastery</div>
+                                    </div>
+                                </div>
+                                <div class="chart-legend">
+                                    <div class="legend-item">
+                                        <div class="legend-color" style="background: #3fb950;"></div>
+                                        <div class="legend-text">Expert Level</div>
+                                        <div class="legend-value">30%</div>
+                                    </div>
+                                    <div class="legend-item">
+                                        <div class="legend-color" style="background: #58a6ff;"></div>
+                                        <div class="legend-text">Advanced</div>
+                                        <div class="legend-value">20%</div>
+                                    </div>
+                                    <div class="legend-item">
+                                        <div class="legend-color" style="background: #d29922;"></div>
+                                        <div class="legend-text">Intermediate</div>
+                                        <div class="legend-value">25%</div>
+                                    </div>
+                                    <div class="legend-item">
+                                        <div class="legend-color" style="background: #f85149;"></div>
+                                        <div class="legend-text">Beginner</div>
+                                        <div class="legend-value">15%</div>
+                                    </div>
+                                    <div class="legend-item">
+                                        <div class="legend-color" style="background: #a855f7;"></div>
+                                        <div class="legend-text">Learning</div>
+                                        <div class="legend-value">10%</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="analytics-section">
+                            <div class="section-title">Weekly Learning Pattern</div>
+                            <div class="chart-container">
+                                <div class="pie-chart" style="background: conic-gradient(
+                                    #58a6ff 0deg 72deg,
+                                    #3fb950 72deg 144deg,
+                                    #d29922 144deg 216deg,
+                                    #f85149 216deg 288deg,
+                                    #a855f7 288deg 360deg
+                                );">
+                                    <div class="chart-center">
+                                        <div class="chart-value">28h</div>
+                                        <div class="chart-label">Total</div>
+                                    </div>
+                                </div>
+                                <div class="chart-legend">
+                                    <div class="legend-item">
+                                        <div class="legend-color" style="background: #58a6ff;"></div>
+                                        <div class="legend-text">Video Lessons</div>
+                                        <div class="legend-value">12h</div>
+                                    </div>
+                                    <div class="legend-item">
+                                        <div class="legend-color" style="background: #3fb950;"></div>
+                                        <div class="legend-text">Coding Practice</div>
+                                        <div class="legend-value">8h</div>
+                                    </div>
+                                    <div class="legend-item">
+                                        <div class="legend-color" style="background: #d29922;"></div>
+                                        <div class="legend-text">Reading</div>
+                                        <div class="legend-value">4h</div>
+                                    </div>
+                                    <div class="legend-item">
+                                        <div class="legend-color" style="background: #f85149;"></div>
+                                        <div class="legend-text">Quizzes</div>
+                                        <div class="legend-value">2h</div>
+                                    </div>
+                                    <div class="legend-item">
+                                        <div class="legend-color" style="background: #a855f7;"></div>
+                                        <div class="legend-text">Projects</div>
+                                        <div class="legend-value">2h</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="section-title">Recent Achievements</div>
+                        <div class="achievement-item">
+                            <div class="achievement-icon">🏆</div>
+                            <div class="achievement-info">
+                                <div class="achievement-title">JavaScript Master</div>
+                                <div class="achievement-description">Completed all ES6+ modules with 90%+ scores</div>
+                            </div>
+                        </div>
+                        
+                        <div class="achievement-item">
+                            <div class="achievement-icon">🔥</div>
+                            <div class="achievement-info">
+                                <div class="achievement-title">Code Streak Champion</div>
+                                <div class="achievement-description">127 days of continuous learning</div>
+                            </div>
+                        </div>
+                        
+                        <div class="achievement-item">
+                            <div class="achievement-icon">⚡</div>
+                            <div class="achievement-info">
+                                <div class="achievement-title">Quick Learner</div>
+                                <div class="achievement-description">Completed 5 lessons in one day</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Profile Screen -->
+                <div class="screen" id="profile-screen">
+                    <div class="profile-header">
+                        <div class="profile-avatar">AK</div>
+                        <div class="profile-name">Alex Kumar</div>
+                        <div class="profile-title">Full Stack Developer</div>
+                        <div class="profile-stats">
+                            <div class="profile-stat">
+                                <span class="profile-stat-value">127</span>
+                                <span class="profile-stat-label">Day Streak</span>
+                            </div>
+                            <div class="profile-stat">
+                                <span class="profile-stat-value">4.2</span>
+                                <span class="profile-stat-label">GPA</span>
+                            </div>
+                            <div class="profile-stat">
+                                <span class="profile-stat-value">42</span>
+                                <span class="profile-stat-label">Projects</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="profile-section">
+                        <div class="profile-section-title">Skills & Proficiency</div>
+                        <div class="skill-item">
+                            <div class="skill-info">
+                                <div class="skill-icon javascript">JS</div>
+                                <div>
+                                    <div class="skill-name">JavaScript</div>
+                                    <div class="skill-level">Advanced • 89% mastery</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-info">
+                                <div class="skill-icon python">PY</div>
+                                <div>
+                                    <div class="skill-name">Python</div>
+                                    <div class="skill-level">Expert • 94% mastery</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-info">
+                                <div class="skill-icon react">R</div>
+                                <div>
+                                    <div class="skill-name">React</div>
+                                    <div class="skill-level">Intermediate • 67% mastery</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-info">
+                                <div class="skill-icon nodejs">N</div>
+                                <div>
+                                    <div class="skill-name">Node.js</div>
+                                    <div class="skill-level">Beginner • 34% mastery</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="profile-section">
+                        <div class="profile-section-title">Learning Preferences</div>
+                        <div class="analytics-section">
+                            <div class="chart-container">
+                                <div class="pie-chart" style="background: conic-gradient(
+                                    #58a6ff 0deg 144deg,
+                                    #3fb950 144deg 216deg,
+                                    #d29922 216deg 288deg,
+                                    #f85149 288deg 360deg
+                                );">
+                                    <div class="chart-center">
+                                        <div class="chart-value">Mix</div>
+                                        <div class="chart-label">Style</div>
+                                    </div>
+                                </div>
+                                <div class="chart-legend">
+                                    <div class="legend-item">
+                                        <div class="legend-color" style="background: #58a6ff;"></div>
+                                        <div class="legend-text">Hands-on Practice</div>
+                                        <div class="legend-value">40%</div>
+                                    </div>
+                                    <div class="legend-item">
+                                        <div class="legend-color" style="background: #3fb950;"></div>
+                                        <div class="legend-text">Video Learning</div>
+                                        <div class="legend-value">30%</div>
+                                    </div>
+                                    <div class="legend-item">
+                                        <div class="legend-color" style="background: #d29922;"></div>
+                                        <div class="legend-text">Reading</div>
+                                        <div class="legend-value">20%</div>
+                                    </div>
+                                    <div class="legend-item">
+                                        <div class="legend-color" style="background: #f85149;"></div>
+                                        <div class="legend-text">Interactive Demos</div>
+                                        <div class="legend-value">10%</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="profile-section">
+                        <div class="profile-section-title">Recent Achievements</div>
+                        <div class="achievement-item">
+                            <div class="achievement-icon">🥇</div>
+                            <div class="achievement-info">
+                                <div class="achievement-title">Python Expert</div>
+                                <div class="achievement-description">Achieved 94% mastery in Python programming</div>
+                            </div>
+                        </div>
+                        <div class="achievement-item">
+                            <div class="achievement-icon">🎯</div>
+                            <div class="achievement-info">
+                                <div class="achievement-title">Goal Crusher</div>
+                                <div class="achievement-description">Completed monthly learning target 3 days early</div>
+                            </div>
+                        </div>
+                        <div class="achievement-item">
+                            <div class="achievement-icon">🚀</div>
+                            <div class="achievement-info">
+                                <div class="achievement-title">Fast Track</div>
+                                <div class="achievement-description">Completed advanced course 2x faster than average</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="bottom-nav">
+                <div class="nav-item active" data-screen="home-screen">
+                    <div class="nav-icon">🏠</div>
+                    <div class="nav-label">Home</div>
+                </div>
+                <div class="nav-item" data-screen="courses-screen">
+                    <div class="nav-icon">📚</div>
+                    <div class="nav-label">Courses</div>
+                </div>
+                <div class="nav-item" data-screen="practice-screen">
+                    <div class="nav-icon">⚡</div>
+                    <div class="nav-label">Practice</div>
+                </div>
+                <div class="nav-item" data-screen="progress-screen">
+                    <div class="nav-icon">📊</div>
+                    <div class="nav-label">Progress</div>
+                </div>
+                <div class="nav-item" data-screen="profile-screen">
+                    <div class="nav-icon">👤</div>
+                    <div class="nav-label">Profile</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Animate progress bars on load
+        document.addEventListener('DOMContentLoaded', function() {
+            setTimeout(() => {
+                const progressBars = document.querySelectorAll('.progress-fill');
+                progressBars.forEach(bar => {
+                    const width = bar.style.width;
+                    bar.style.width = '0';
+                    setTimeout(() => {
+                        bar.style.width = width;
+                    }, 100);
+                });
+            }, 1000);
+
+            // Navigation functionality
+            const navItems = document.querySelectorAll('.nav-item');
+            const screens = document.querySelectorAll('.screen');
+            
+            navItems.forEach(item => {
+                item.addEventListener('click', function() {
+                    const targetScreen = this.getAttribute('data-screen');
+                    
+                    // Remove active class from all nav items
+                    navItems.forEach(nav => nav.classList.remove('active'));
+                    // Add active class to clicked item
+                    this.classList.add('active');
+                    
+                    // Hide all screens
+                    screens.forEach(screen => screen.classList.remove('active'));
+                    // Show target screen
+                    document.getElementById(targetScreen).classList.add('active');
+                });
+            });
+        });
+    </script>
+</body>
+</html>
